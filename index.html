@@ -86,6 +86,10 @@ svg.sp{width:100%;height:80px;display:block}
 .blurb{background:var(--panel);border-left:5px solid var(--sun);border-radius:8px;padding:12px 16px;margin-top:14px;max-width:70ch}
 .sites{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px}
 .sites:empty{display:none}
+.tag.done{background:var(--teal);color:#fff}
+.tag.done::before{content:"✓ "}
+:root[data-theme=dark] .tag.done{color:#0E1729}
+.tag{display:inline-block;background:var(--sun);color:#14213D;font:700 .75rem/1 'DM Sans',sans-serif;padding:5px 10px;border-radius:99px;margin-bottom:8px;text-transform:uppercase;letter-spacing:.04em}
 .site{display:block;text-decoration:none;color:var(--ink);background:var(--panel);border:2px solid var(--line);border-radius:var(--r);padding:18px 20px;transition:transform .15s,border-color .15s}
 .site:hover{transform:translateY(-3px);border-color:var(--acc)}
 .site h3{font-size:1.25rem;margin-bottom:4px}
@@ -163,7 +167,7 @@ footer{text-align:center;color:var(--mute);font-size:.9rem;padding:28px 20px 40p
   <div class="about">
     <div>
       <p data-i18n-html="about_p1">Me llamo Hugo y la informática es lo que más me apasiona. Soy de esas personas que ven un cable, un servidor o un error raro en un log y piensan: «vale, esto tiene una historia, vamos a descubrirla».</p>
-      <p data-i18n-html="about_p2">Empecé por lo básico, con el ciclo de <b>Sistemas Microinformáticos y Redes</b>, y seguí con <b>Administración de Sistemas Informáticos en Red</b>. Por el camino me ha dado por todo lo que rodea a los sistemas: redes, bases de datos, Big Data, automatización, inteligencia artificial y hasta desarrollo web. Lo bueno de saber un poco de todo es que cuando algo falla sé a quién preguntar. A veces, a mí mismo.</p>
+      <p data-i18n-html="about_p2">Empecé por lo básico, con el ciclo de <b>Sistemas Microinformáticos y Redes</b>, y seguí con <b>Administración de Sistemas Informáticos en Red</b>. Por el camino me ha dado por todo lo que rodea a los sistemas: redes, bases de datos, Big Data, automatización, inteligencia artificial y hasta desarrollo web. Ahora doy el siguiente paso con el curso de especialización en IA y Big Data. Lo bueno de saber un poco de todo es que cuando algo falla sé a quién preguntar. A veces, a mí mismo.</p>
       <p data-i18n-html="about_p3">Me defino como sociable, puntual, trabajador, imaginativo y resolutivo. Toca las tarjetas de al lado y te cuento qué significa cada una en la práctica.</p>
     </div>
     <div class="traits" id="traits"></div>
@@ -209,6 +213,7 @@ footer{text-align:center;color:var(--mute);font-size:.9rem;padding:28px 20px 40p
 <section id="formacion">
   <h2 data-i18n="sec_edu">Lo que he estudiado</h2>
   <div class="cards">
+    <div class="card"><span class="tag" id="courseTag" data-i18n="edu_now">En curso</span><h3 data-i18n="edu0_title">Curso de especialización en IA y Big Data</h3><p data-i18n="edu0_desc">Donde la inteligencia artificial y los datos masivos se dan la mano: modelos, pipelines y mucho Python.</p></div>
     <div class="card"><h3 data-i18n="edu1_title">Técnico Superior en Administración de Sistemas Informáticos en Red</h3><p data-i18n="edu1_desc">IES Font de San Lluís. Servidores, redes, seguridad y servicios: el ciclo donde todo se junta.</p></div>
     <div class="card"><h3 data-i18n="edu2_title">Técnico en Sistemas Microinformáticos y Redes</h3><p data-i18n="edu2_desc">IES Font de San Lluís. Donde empezó todo: hardware, sistemas y las primeras redes.</p></div>
   </div>
@@ -275,7 +280,7 @@ const i18n = {
     stat_prac: "Horas de prácticas", stat_cert: "Certificaciones y cursos", stat_lang: "Idiomas hablados", stat_mood: "Buen humor (uptime)", stat_cur: "Nivel de curiosidad · en directo",
     sec_about: "Quién hay detrás del terminal",
     about_p1: "Me llamo Hugo y la informática es lo que más me apasiona. Soy de esas personas que ven un cable, un servidor o un error raro en un log y piensan: «vale, esto tiene una historia, vamos a descubrirla».",
-    about_p2: "Empecé por lo básico, con el ciclo de <b>Sistemas Microinformáticos y Redes</b>, y seguí con <b>Administración de Sistemas Informáticos en Red</b>. Por el camino me ha dado por todo lo que rodea a los sistemas: redes, bases de datos, Big Data, automatización, inteligencia artificial y hasta desarrollo web. Lo bueno de saber un poco de todo es que cuando algo falla sé a quién preguntar. A veces, a mí mismo.",
+    about_p2: "Empecé por lo básico, con el ciclo de <b>Sistemas Microinformáticos y Redes</b>, y seguí con <b>Administración de Sistemas Informáticos en Red</b>. Por el camino me ha dado por todo lo que rodea a los sistemas: redes, bases de datos, Big Data, automatización, inteligencia artificial y hasta desarrollo web. {course} Lo bueno de saber un poco de todo es que cuando algo falla sé a quién preguntar. A veces, a mí mismo.",
     about_p3: "Me defino como sociable, puntual, trabajador, imaginativo y resolutivo. Toca las tarjetas de al lado y te cuento qué significa cada una en la práctica.",
     sec_term: "Pregúntale a mi terminal", lead_term: "Escribe un comando o pulsa uno de los botones. Hay un par de secretos escondidos.", btn_send: "Enviar",
     sec_exp: "Dónde he estado trabajando", lead_exp: "Dos experiencias de prácticas, 800 horas en total y mundos muy distintos. Pulsa en cada una para abrirla.",
@@ -290,6 +295,8 @@ const i18n = {
     exp2_l2: "<em>Interfaz intuitiva y atractiva</em> pensando siempre en quien la usa: si hay que explicarla, no está terminada.",
     exp2_l3: "<em>Backend y frontend.</em> Me tocó trabajar las dos mitades de la tarta, y eso te enseña a entender al compañero de enfrente.",
     sec_edu: "Lo que he estudiado", sec_certs: "Certificaciones y cursos", cert_drv: "Permiso de conducir B1",
+    edu_done: "Finalizado", course_now: "Ahora doy el siguiente paso con el curso de especialización en IA y Big Data.", course_done: "Y he completado el curso de especialización en IA y Big Data.",
+    edu0_title: "Curso de especialización en IA y Big Data", edu0_desc: "Donde la inteligencia artificial y los datos masivos se dan la mano: modelos, pipelines y mucho Python.", edu_now: "En curso",
     edu1_title: "Técnico Superior en Administración de Sistemas Informáticos en Red", edu1_desc: "IES Font de San Lluís. Servidores, redes, seguridad y servicios: el ciclo donde todo se junta.",
     edu2_title: "Técnico en Sistemas Microinformáticos y Redes", edu2_desc: "IES Font de San Lluís. Donde empezó todo: hardware, sistemas y las primeras redes.",
     sec_skills: "Mi caja de herramientas", lead_skills: "Elige una categoría y pulsa en las herramientas para marcarlas.",
@@ -335,7 +342,7 @@ const i18n = {
     stat_prac: "Internship hours", stat_cert: "Certifications & courses", stat_lang: "Spoken languages", stat_mood: "Good mood (uptime)", stat_cur: "Curiosity level · live",
     sec_about: "Who is behind the terminal",
     about_p1: "My name is Hugo and computing is my biggest passion. I'm one of those people who sees a cable, a server, or a weird error in a log and thinks: «okay, there's a story here, let's discover it».",
-    about_p2: "I started with the basics, in <b>Microcomputer Systems and Networks</b>, and continued with <b>Networked Computer Systems Administration</b>. Along the way, I got into everything surrounding systems: networks, databases, Big Data, automation, AI, and even web development. The good thing about knowing a bit of everything is that when something fails, I know who to ask. Sometimes, myself.",
+    about_p2: "I started with the basics, in <b>Microcomputer Systems and Networks</b>, and continued with <b>Networked Computer Systems Administration</b>. Along the way, I got into everything surrounding systems: networks, databases, Big Data, automation, AI, and even web development. {course} The good thing about knowing a bit of everything is that when something fails, I know who to ask. Sometimes, myself.",
     about_p3: "I define myself as sociable, punctual, hardworking, imaginative, and decisive. Tap the cards to the side and I'll tell you what each one means in practice.",
     sec_term: "Ask my terminal", lead_term: "Type a command or click one of the buttons. There are a couple of hidden secrets.", btn_send: "Send",
     sec_exp: "Where I've been working", lead_exp: "Two internship experiences, 800 hours in total and very different worlds. Click on each to open.",
@@ -350,6 +357,8 @@ const i18n = {
     exp2_l2: "<em>Intuitive and attractive interface</em> always thinking of the user: if you have to explain it, it's not finished.",
     exp2_l3: "<em>Backend and frontend.</em> I had to work on both halves of the cake, which teaches you to understand your colleagues.",
     sec_edu: "What I've studied", sec_certs: "Certifications & courses", cert_drv: "B1 Driving License",
+    edu_done: "Completed", course_now: "Now I am taking the next step with a specialization course in AI and Big Data.", course_done: "And I have completed a specialization course in AI and Big Data.",
+    edu0_title: "Specialization Course in AI and Big Data", edu0_desc: "Where artificial intelligence and massive data join forces: models, pipelines and plenty of Python.", edu_now: "In progress",
     edu1_title: "Higher Technician in Network Computer Systems Administration", edu1_desc: "IES Font de San Lluís. Servers, networks, security, and services: the degree where everything comes together.",
     edu2_title: "Technician in Microcomputer Systems and Networks", edu2_desc: "IES Font de San Lluís. Where it all started: hardware, OS, and the first networks.",
     sec_skills: "My toolbox", lead_skills: "Choose a category and click on the tools to check them.",
@@ -395,7 +404,7 @@ const i18n = {
     stat_prac: "Praktikumsstunden", stat_cert: "Zertifikate & Kurse", stat_lang: "Gesprochene Sprachen", stat_mood: "Gute Laune (Uptime)", stat_cur: "Neugier-Level · live",
     sec_about: "Wer steckt hinter dem Terminal",
     about_p1: "Ich heiße Hugo und Informatik ist meine größte Leidenschaft. Ich bin einer dieser Menschen, die ein Kabel, einen Server oder einen seltsamen Fehler in einem Log sehen und denken: «Okay, hier gibt es eine Geschichte, lass sie uns herausfinden».",
-    about_p2: "Ich habe mit den Grundlagen in <b>Mikrocomputersysteme und Netzwerke</b> begonnen und dann <b>Netzwerksystemadministration</b> gemacht. Auf dem Weg dorthin habe ich mich mit allem rund um Systeme beschäftigt: Netzwerke, Datenbanken, Big Data, Automatisierung, KI und sogar Webentwicklung. Das Gute daran, von allem etwas zu wissen, ist, dass ich weiß, wen ich fragen muss, wenn etwas schiefgeht. Manchmal mich selbst.",
+    about_p2: "Ich habe mit den Grundlagen in <b>Mikrocomputersysteme und Netzwerke</b> begonnen und dann <b>Netzwerksystemadministration</b> gemacht. Auf dem Weg dorthin habe ich mich mit allem rund um Systeme beschäftigt: Netzwerke, Datenbanken, Big Data, Automatisierung, KI und sogar Webentwicklung. {course} Das Gute daran, von allem etwas zu wissen, ist, dass ich weiß, wen ich fragen muss, wenn etwas schiefgeht. Manchmal mich selbst.",
     about_p3: "Ich bezeichne mich als gesellig, pünktlich, fleißig, einfallsreich und entschlossen. Tippe auf die Karten nebenan und ich sage dir, was jede in der Praxis bedeutet.",
     sec_term: "Frag mein Terminal", lead_term: "Tippe einen Befehl ein oder klicke auf einen der Buttons. Es gibt ein paar versteckte Geheimnisse.", btn_send: "Senden",
     sec_exp: "Wo ich gearbeitet habe", lead_exp: "Zwei Praktikumserfahrungen, insgesamt 800 Stunden und sehr unterschiedliche Welten. Klicke auf jede, um sie zu öffnen.",
@@ -410,6 +419,8 @@ const i18n = {
     exp2_l2: "<em>Intuitive und attraktive Benutzeroberfläche</em> immer mit Blick auf den Benutzer: Wenn man es erklären muss, ist es nicht fertig.",
     exp2_l3: "<em>Backend und Frontend.</em> Ich musste an beiden Hälften des Kuchens arbeiten, was einem beibringt, die Kollegen zu verstehen.",
     sec_edu: "Was ich studiert habe", sec_certs: "Zertifikate & Kurse", cert_drv: "Führerschein B1",
+    edu_done: "Abgeschlossen", course_now: "Jetzt gehe ich den nächsten Schritt mit einem Spezialisierungskurs in KI und Big Data.", course_done: "Und ich habe einen Spezialisierungskurs in KI und Big Data abgeschlossen.",
+    edu0_title: "Spezialisierungskurs in KI und Big Data", edu0_desc: "Wo künstliche Intelligenz und große Datenmengen aufeinandertreffen: Modelle, Pipelines und viel Python.", edu_now: "Laufend",
     edu1_title: "Höherer Techniker für Netzwerksystemadministration", edu1_desc: "IES Font de San Lluís. Server, Netzwerke, Sicherheit und Dienste: Der Abschluss, bei dem alles zusammenkommt.",
     edu2_title: "Techniker für Mikrocomputersysteme und Netzwerke", edu2_desc: "IES Font de San Lluís. Wo alles begann: Hardware, Betriebssysteme und die ersten Netzwerke.",
     sec_skills: "Mein Werkzeugkasten", lead_skills: "Wähle eine Kategorie und klicke auf die Werkzeuge, um sie zu markieren.",
@@ -449,6 +460,17 @@ const i18n = {
   }
 };
 
+/* --- CURSO IA Y BIG DATA: pasa solo de "En curso" a "Finalizado" ---
+   Para cambiar la fecha, edita la línea de abajo: new Date(año, mes, día)
+   OJO: los meses empiezan en 0 (enero = 0, mayo = 4). Ahora: 1 de mayo de 2027. */
+const COURSE_END = new Date(2027, 4, 1);
+const courseDone = new Date() >= COURSE_END;
+if (courseDone) {
+  const tag = document.getElementById('courseTag');
+  tag.setAttribute('data-i18n', 'edu_done');
+  tag.classList.add('done');
+}
+
 /* --- LÓGICA DE ACTUALIZACIÓN DE IDIOMA --- */
 const setLang = (lang) => {
   currentLang = lang;
@@ -464,7 +486,7 @@ const setLang = (lang) => {
   // Actualizar textos con HTML interno (negritas, cursivas, etc)
   $$('[data-i18n-html]').forEach(el => {
     const key = el.getAttribute('data-i18n-html');
-    if (i18n[lang][key]) el.innerHTML = i18n[lang][key];
+    if (i18n[lang][key]) el.innerHTML = i18n[lang][key].replace('{course}', i18n[lang][courseDone ? 'course_done' : 'course_now'] || '');
   });
 
   // Placeholder terminal
@@ -582,6 +604,7 @@ io.observe($('#idiomas'));
 
 /* Copiar email */
 $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText('romerobergillo@gmail.com');toast('Email copiado ✔')}catch(e){toast('romerobergillo@gmail.com')}};
+if (courseDone) setLang(currentLang);
 </script>
 </body>
 </html>
