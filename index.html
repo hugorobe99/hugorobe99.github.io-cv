@@ -8,123 +8,168 @@
 <link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F3F6FA;--panel:#fff;--ink:#14213D;--mute:#56627F;--line:#D9E0EC;--acc:#E8501B;--teal:#0E8077;--sun:#F5B400;--r:14px}
-:root[data-theme=dark]{--bg:#0E1729;--panel:#16223B;--ink:#EAF0FA;--mute:#A3B0CB;--line:#2A3963;--acc:#FF7A45;--teal:#3CC7BB;--sun:#FFC933}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "DM Sans",system-ui,sans-serif}
-h1,h2,h3{font-family:"Bricolage Grotesque","DM Sans",sans-serif;line-height:1.1;margin:0}
-h2{font-size:clamp(2rem,5vw,3rem);font-weight:800;margin-bottom:.4em}
-a{color:var(--acc)}
-:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+:root{
+  --bg:#EEF1F5;--panel:#FFFFFF;--panel-2:#E6EAF0;--ink:#10151D;--mute:#5B6673;--line:#D7DCE4;
+  --accent:#2448BF;--accent-ink:#13306E;--signal:#1F8F5F;--warn:#AD7A24;
+  --mono-bg:#0A0E15;--mono-panel:#121826;--mono-line:#23304A;--mono-ink:#DCE6F5;--mono-mute:#7C8BA8;--mono-accent:#6E9BFF;
+  --r:8px;--rs:5px;
+}
+:root[data-theme=dark]{
+  --bg:#0A0D13;--panel:#121722;--panel-2:#161D2B;--ink:#E7ECF3;--mute:#8B97A8;--line:#232D3D;
+  --accent:#6E9BFF;--accent-ink:#BFD2FF;--signal:#3BC088;--warn:#E0A94B;
+  --mono-bg:#070A10;--mono-panel:#0E131D;--mono-line:#202A3C;--mono-ink:#DCE6F5;--mono-mute:#7C8BA8;--mono-accent:#6E9BFF;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:66px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Inter",system-ui,sans-serif;background-image:
+  linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:48px 48px;background-position:-1px -1px;background-attachment:fixed}
+:root[data-theme=dark] body{background-image:
+  linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px)}
+h1,h2,h3{font-family:"Space Grotesk","Inter",sans-serif;line-height:1.08;margin:0;color:var(--ink);letter-spacing:-.01em}
+h2{font-size:clamp(1.7rem,3.6vw,2.3rem);font-weight:700;margin-bottom:.3em}
+p{color:var(--ink)}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
 .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-section{padding:72px 0 8px}
-.lead{max-width:62ch;color:var(--mute)}
-nav{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:6px;height:56px;overflow-x:auto;white-space:nowrap}
-nav b{font-family:"Bricolage Grotesque",sans-serif;font-size:1.2rem;margin-right:auto}
-nav a{color:var(--ink);text-decoration:none;padding:6px 10px;border-radius:8px;font-size:.95rem}
-nav a:hover{background:var(--line)}
-button{font:inherit;cursor:pointer;color:inherit}
-.theme{border:1px solid var(--line);background:var(--panel);border-radius:99px;width:40px;height:40px;flex:none;margin-left:8px}
+section{padding:64px 0 8px}
+.path{font:500 .8rem/1 "JetBrains Mono",monospace;color:var(--mute);margin:0 0 10px;display:flex;align-items:center;gap:6px}
+.path::before{content:"";width:7px;height:7px;background:var(--accent);flex:none}
+.lead{max-width:60ch;color:var(--mute)}
+nav{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:2px;height:58px;overflow-x:auto;white-space:nowrap}
+nav b{font:600 1rem "JetBrains Mono",monospace;margin-right:20px;color:var(--ink);letter-spacing:-.02em}
+nav b em{font-style:normal;color:var(--accent)}
+nav a{color:var(--mute);text-decoration:none;padding:7px 11px;border-radius:var(--rs);font-size:.9rem;font-weight:500}
+nav a:hover{background:var(--panel-2);color:var(--ink)}
+button{font:inherit;cursor:pointer;color:inherit;background:none;border:0}
+.theme{border:1px solid var(--line);background:var(--panel);border-radius:var(--rs);width:36px;height:36px;flex:none;margin-left:10px;display:grid;place-items:center;color:var(--mute)}
+.theme svg{width:17px;height:17px}
+.theme .moon{display:none}
+:root[data-theme=dark] .theme .sun{display:none}
+:root[data-theme=dark] .theme .moon{display:block}
 
-.lang-switch { display: flex; gap: 4px; margin-left: 10px; border-left: 1px solid var(--line); padding-left: 10px; }
-.ls-btn { background: none; border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; font-size: 0.8rem; font-weight: 700; color: var(--mute); transition: 0.2s; }
-.ls-btn:hover { border-color: var(--mute); }
-.ls-btn.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.lang-switch{display:flex;gap:4px;margin-left:12px;border-left:1px solid var(--line);padding-left:12px}
+.ls-btn{background:none;border:1px solid var(--line);border-radius:var(--rs);padding:5px 9px;font:600 .72rem "JetBrains Mono",monospace;color:var(--mute)}
+.ls-btn:hover{border-color:var(--mute);color:var(--ink)}
+.ls-btn.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 
-.btn{display:inline-block;padding:12px 20px;border-radius:99px;border:2px solid var(--ink);background:none;font-weight:700;text-decoration:none;color:var(--ink);transition:transform .15s,background .15s}
-.btn:hover{transform:translateY(-2px)}
-.btn.main{background:var(--acc);border-color:var(--acc);color:#fff}
-.hero{padding-top:48px;display:grid;grid-template-columns:1.05fr 1fr;gap:36px;align-items:center}
-.me{display:flex;gap:20px;align-items:center;margin-bottom:18px}
-.me img,.ph{width:140px;height:140px;border-radius:50%;object-fit:cover;border:4px solid var(--acc);flex:none;background:var(--panel)}
-.ph{display:grid;place-items:center;font:800 2.2rem "Bricolage Grotesque"}
-.pill{display:inline-flex;gap:8px;align-items:center;font-size:.9rem;border:1px solid var(--line);background:var(--panel);padding:4px 12px;border-radius:99px}
-.dot{width:10px;height:10px;border-radius:50%;background:#2BC16B;animation:pulse 1.6s infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 7px transparent;box-shadow:0 0 0 7px rgba(43,193,107,.25)}}
-h1{font-size:clamp(2.8rem,8vw,5.2rem);font-weight:800;letter-spacing:-.03em}
-.role{font:700 clamp(1.2rem,3vw,1.6rem) "Bricolage Grotesque",sans-serif;color:var(--acc);min-height:1.5em;margin:10px 0 14px}
-.role::after{content:"";display:inline-block;width:3px;height:1.1em;background:currentColor;margin-left:3px;vertical-align:-3px;animation:bl 1s steps(1) infinite}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:var(--rs);border:1.5px solid var(--ink);background:none;font-weight:600;font-size:.92rem;text-decoration:none;color:var(--ink);transition:background .15s,color .15s,border-color .15s}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.main{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.main:hover{background:var(--accent-ink);border-color:var(--accent-ink)}
+
+.hero{padding-top:44px;display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:start}
+.id-card{display:flex;gap:16px;align-items:center;margin-bottom:22px}
+.id-card img,.ph{width:84px;height:84px;border-radius:var(--r);object-fit:cover;border:1.5px solid var(--line);flex:none;background:var(--panel)}
+.ph{display:grid;place-items:center;font:700 1.6rem "Space Grotesk";color:var(--accent);background:var(--panel-2)}
+.status-line{display:inline-flex;gap:8px;align-items:center;font:500 .85rem "JetBrains Mono",monospace;color:var(--mute)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--signal);flex:none;animation:blink 2.4s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+h1{font-size:clamp(2.3rem,5.4vw,3.6rem);font-weight:700;letter-spacing:-.025em}
+.role-line{display:flex;align-items:baseline;gap:8px;margin:12px 0 16px}
+.role-line .prompt{font:600 1.1rem "JetBrains Mono",monospace;color:var(--accent)}
+.role{font:600 clamp(1rem,2.2vw,1.25rem) "JetBrains Mono",monospace;color:var(--ink);min-height:1.4em}
+.role::after{content:"";display:inline-block;width:2px;height:1em;background:var(--accent);margin-left:2px;vertical-align:-2px;animation:bl 1s steps(1) infinite}
 @keyframes bl{50%{opacity:0}}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-.dash{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
-.panel small{color:var(--mute);font-size:.82rem}
-.panel .v{font:800 2.4rem "Bricolage Grotesque",sans-serif;line-height:1.1}
-.wide{grid-column:1/-1}
-svg.sp{width:100%;height:80px;display:block}
-.sp path{fill:none;stroke:var(--teal);stroke-width:2.5;stroke-linejoin:round}
-.sp .a{fill:var(--teal);opacity:.14;stroke:none}
-.about{display:grid;grid-template-columns:1.2fr 1fr;gap:32px}
-.about p{margin:0 0 1em}
+
+.device{background:var(--mono-bg);border:1px solid var(--mono-line);border-radius:var(--r);overflow:hidden}
+.winbar{padding:9px 14px;background:var(--mono-panel);display:flex;gap:6px;align-items:center;border-bottom:1px solid var(--mono-line)}
+.winbar i{width:9px;height:9px;border-radius:50%;flex:none}
+.winbar i:nth-child(1){background:#C85A50}.winbar i:nth-child(2){background:#C8933F}.winbar i:nth-child(3){background:#3FA866}
+.winbar span{margin-left:6px;font:500 .74rem/1 "JetBrains Mono",monospace;color:var(--mono-mute)}
+
+.dash-body{padding:4px 16px 14px}
+.stat-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px solid var(--mono-line)}
+.stat-row.wide{flex-direction:column;align-items:stretch;border-bottom:none;padding-top:16px}
+.stat-label{font:500 .82rem "JetBrains Mono",monospace;color:var(--mono-mute)}
+.stat-value{font:700 1.6rem "Space Grotesk",sans-serif;color:var(--mono-ink)}
+svg.sp{width:100%;height:64px;display:block;margin-top:6px}
+.sp path{fill:none;stroke:var(--mono-accent);stroke-width:1.75;stroke-linejoin:round}
+.sp .a{fill:var(--mono-accent);opacity:.12;stroke:none}
+
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:34px}
+.about p{margin:0 0 1em;color:var(--ink)}
 .traits{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start}
-.trait{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px;text-align:left;min-height:104px;transition:border-color .2s,transform .2s}
-.trait:hover{border-color:var(--acc)}
-.trait[aria-pressed=true]{border-color:var(--acc);transform:rotate(-1.2deg)}
-.trait b{display:block;font:800 1.15rem "Bricolage Grotesque"}
-.trait span{font-size:.9rem;color:var(--mute)}
-.term{background:#0B1222;color:#D8E3FF;border-radius:var(--r);border:1px solid var(--line);overflow:hidden;font:15px/1.55 ui-monospace,Menlo,Consolas,monospace}
-.term .bar{padding:8px 14px;background:#18233F;display:flex;gap:7px;align-items:center}
-.term .bar i{width:11px;height:11px;border-radius:50%;background:#FF5F57}.term .bar i:nth-child(2){background:#FEBC2E}.term .bar i:nth-child(3){background:#28C840}
-#out{padding:14px 16px;height:270px;overflow:auto;white-space:pre-wrap}
-#out .c{color:#7CE3D6}#out .e{color:#FF9B73}
-.term form{display:flex;gap:8px;padding:0 16px 14px}
-.term label{color:#7CE3D6}
-.term input{flex:1;background:none;border:0;border-bottom:1px dashed #3A4A75;color:inherit;font:inherit;outline:0;min-width:0}
-.term input:focus{border-bottom-color:#7CE3D6}
-.term input::placeholder{color:#6F7FA6}
-.term form{align-items:center}
-.send{background:#7CE3D6;color:#0B1222;border:0;border-radius:8px;padding:6px 14px;font:700 14px ui-monospace,Menlo,Consolas,monospace;flex:none}
-.send:hover{background:#A6F0E6}
+.trait{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--line);border-radius:var(--rs);padding:14px 15px;text-align:left;min-height:96px;transition:border-color .18s}
+.trait:hover{border-left-color:var(--accent)}
+.trait[aria-pressed=true]{border-left-color:var(--accent);background:var(--panel-2)}
+.trait b{display:block;font:600 1rem "Space Grotesk";margin-bottom:4px}
+.trait span{font-size:.86rem;color:var(--mute)}
+
+.term .bar{padding:9px 14px}
+.term{font:14.5px/1.6 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;color:var(--mono-ink)}
+#out{padding:14px 16px;height:260px;overflow:auto;white-space:pre-wrap}
+#out .c{color:var(--mono-accent)}#out .e{color:#D98C72}
+.term form{display:flex;gap:8px;padding:0 16px 14px;align-items:center}
+.term label{color:var(--mono-accent)}
+.term input{flex:1;background:none;border:0;border-bottom:1px solid var(--mono-line);color:inherit;font:inherit;outline:0;min-width:0;padding-bottom:2px}
+.term input:focus{border-bottom-color:var(--mono-accent)}
+.term input::placeholder{color:var(--mono-mute)}
+.send{background:var(--mono-accent);color:#0A0E15;border:0;border-radius:var(--rs);padding:7px 14px;font:600 13px "JetBrains Mono",monospace;flex:none}
+.send:hover{filter:brightness(1.08)}
+
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.chip{border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:6px 14px;font-size:.92rem}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:var(--rs);padding:6px 12px;font:500 .85rem "JetBrains Mono",monospace;color:var(--ink)}
 .chip:hover,.chip[aria-pressed=true],.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
-.tab{border:2px solid var(--ink);background:none;border-radius:99px;padding:8px 16px;font-weight:700}
-.blurb{background:var(--panel);border-left:5px solid var(--sun);border-radius:8px;padding:12px 16px;margin-top:14px;max-width:70ch}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.tab{border:1.5px solid var(--ink);background:none;border-radius:var(--rs);padding:8px 15px;font-weight:600;font-size:.9rem;color:var(--ink)}
+.blurb{background:var(--panel);border-left:3px solid var(--warn);border-radius:var(--rs);padding:13px 16px;margin-top:14px;max-width:70ch;color:var(--ink)}
 .sites{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px}
 .sites:empty{display:none}
-.tag.done{background:var(--teal);color:#fff}
-.tag.done::before{content:"✓ "}
-:root[data-theme=dark] .tag.done{color:#0E1729}
-.tag{display:inline-block;background:var(--sun);color:#14213D;font:700 .75rem/1 'DM Sans',sans-serif;padding:5px 10px;border-radius:99px;margin-bottom:8px;text-transform:uppercase;letter-spacing:.04em}
-.site{display:block;text-decoration:none;color:var(--ink);background:var(--panel);border:2px solid var(--line);border-radius:var(--r);padding:18px 20px;transition:transform .15s,border-color .15s}
-.site:hover{transform:translateY(-3px);border-color:var(--acc)}
-.site h3{font-size:1.25rem;margin-bottom:4px}
-.site p{margin:0 0 10px;color:var(--mute);font-size:.95rem}
-.site u{color:var(--acc);font-weight:700;font-size:.92rem;text-decoration:none}
-.tl{position:relative;margin-left:10px;padding-left:28px;border-left:3px solid var(--line)}
-.tl details{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 20px;margin-bottom:18px;position:relative}
-.tl details::before{content:"";position:absolute;left:-39px;top:22px;width:15px;height:15px;border-radius:50%;background:var(--acc);border:3px solid var(--bg)}
+
+.tag{display:inline-flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--line);color:var(--mute);font:600 .78rem "JetBrains Mono",monospace;padding:5px 11px;border-radius:var(--rs);margin-bottom:8px}
+.tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--warn);flex:none}
+.tag.done{color:var(--signal);border-color:var(--signal)}
+.tag.done::before{background:var(--signal)}
+
+.site{display:block;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:17px 19px;transition:border-color .15s,transform .15s}
+.site:hover{transform:translateY(-2px);border-color:var(--accent)}
+.site h3{font-size:1.1rem;margin-bottom:4px}
+.site p{margin:0 0 10px;color:var(--mute);font-size:.92rem}
+.site u{color:var(--accent);font-weight:600;font-size:.88rem;text-decoration:none}
+
+.tl{position:relative;margin-left:8px;padding-left:26px;border-left:1.5px solid var(--line)}
+.tl details{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 19px;margin-bottom:16px;position:relative}
+.tl details::before{content:"";position:absolute;left:-32px;top:24px;width:11px;height:11px;background:var(--accent);border:2px solid var(--bg)}
 .tl summary{cursor:pointer;list-style:none}
 .tl summary::-webkit-details-marker{display:none}
-.tl summary h3{font-size:1.4rem}
-.tl summary span{color:var(--mute);font-size:.92rem}
-.tl summary::after{content:"+";float:right;font:800 1.6rem/1 "Bricolage Grotesque";color:var(--acc)}
+.tl summary h3{font-size:1.25rem}
+.tl summary span{color:var(--mute);font:500 .85rem "JetBrains Mono",monospace}
+.tl summary::after{content:"+";float:right;font:600 1.3rem/1 "Space Grotesk";color:var(--accent)}
 .tl details[open] summary::after{content:"–"}
-.tl ul{margin:14px 0 0;padding-left:20px}.tl li{margin-bottom:8px}
-.tl em{color:var(--teal);font-style:normal;font-weight:700}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.tl ul{margin:14px 0 0;padding-left:18px}.tl li{margin-bottom:9px}
+.tl em{color:var(--accent-ink);font-style:normal;font-weight:600}
+:root[data-theme=dark] .tl em{color:var(--mono-accent)}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px}
-.card h3{font-size:1.2rem;margin-bottom:6px}.card p{margin:0;color:var(--mute);font-size:.95rem}
-.lang{display:grid;grid-template-columns:110px 1fr 80px;gap:12px;align-items:center;margin:10px 0}
-.bar2{height:12px;background:var(--line);border-radius:9px;overflow:hidden}
-.bar2 i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--sun));border-radius:9px;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
-.sport{font-size:2rem}
+.card h3{font-size:1.1rem;margin-bottom:6px}.card p{margin:0;color:var(--mute);font-size:.92rem}
+.icon{width:28px;height:28px;color:var(--accent);margin-bottom:10px}
+.icon svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+.lang{display:grid;grid-template-columns:116px 1fr 90px;gap:12px;align-items:center;margin:11px 0}
+.lang b{font-weight:600;font-size:.95rem}
+.bar2{height:7px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar2 i{display:block;height:100%;width:0;background:var(--accent);border-radius:4px;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.lang span{font:500 .85rem "JetBrains Mono",monospace;color:var(--mute)}
+
 .contact{text-align:center;padding-bottom:40px}
 .contact .cta{justify-content:center}
-footer{text-align:center;color:var(--mute);font-size:.9rem;padding:28px 20px 40px;border-top:1px solid var(--line);margin-top:40px}
-#toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,90px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;transition:transform .3s;z-index:20}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+footer{text-align:center;color:var(--mute);font:500 .85rem "JetBrains Mono",monospace;padding:28px 20px 40px;border-top:1px solid var(--line);margin-top:40px}
+#toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,90px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:var(--rs);font-size:.9rem;font-weight:600;transition:transform .3s;z-index:20}
 #toast.on{transform:translate(-50%,0)}
-@media(max-width:800px){.hero,.about{grid-template-columns:1fr}.lang{grid-template-columns:90px 1fr 64px}}
+@media(max-width:800px){.hero,.about{grid-template-columns:1fr}.lang{grid-template-columns:92px 1fr 70px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <nav><div class="wrap">
-  <b>Hugo R.</b>
+  <b>hugo<em>@</em>cv</b>
   <a href="#sobre" data-i18n="nav_about">Sobre mí</a>
   <a href="#terminal" data-i18n="nav_term">Terminal</a>
   <a href="#experiencia" data-i18n="nav_exp">Experiencia</a>
@@ -137,32 +182,39 @@ footer{text-align:center;color:var(--mute);font-size:.9rem;padding:28px 20px 40p
     <button class="ls-btn" onclick="setLang('en')" id="btn-en">EN</button>
     <button class="ls-btn" onclick="setLang('de')" id="btn-de">DE</button>
   </div>
-  <button class="theme" id="theme" aria-label="Toggle theme">🌓</button>
+  <button class="theme" id="theme" aria-label="Toggle theme">
+    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" stroke-linecap="round"/></svg>
+    <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5z" stroke-linejoin="round"/></svg>
+  </button>
 </div></nav>
 
 <header class="wrap hero">
   <div>
-    <div class="me">
+    <div class="id-card">
       <img src="foto_cv.jpeg" alt="Foto de Hugo Romero" onerror="this.outerHTML='<div class=ph>HR</div>'">
-      <span class="pill"><span class="dot"></span><span data-i18n="status">Hugo está online</span></span>
+      <span class="status-line"><span class="dot"></span><span data-i18n="status">Hugo está online</span></span>
     </div>
     <h1>Hugo Romero</h1>
-    <div class="role" id="role" aria-live="off"></div>
+    <div class="role-line"><span class="prompt">&gt;</span><span class="role" id="role" aria-live="off"></span></div>
     <p class="lead" data-i18n="hero_lead">Técnico de sistemas que monitoriza servidores por la mañana, entrena modelos de IA cuando le sobra tiempo y juega al pádel cuando todo está en verde. Este es mi CV, pero con botones.</p>
   </div>
-  <div class="dash" aria-label="Dashboard">
-    <div class="panel"><small data-i18n="stat_prac">Horas de prácticas</small><div class="v" data-n="800">0</div></div>
-    <div class="panel"><small data-i18n="stat_cert">Certificaciones y cursos</small><div class="v" data-n="5">0</div></div>
-    <div class="panel"><small data-i18n="stat_lang">Idiomas hablados</small><div class="v" data-n="3">0</div></div>
-    <div class="panel"><small data-i18n="stat_mood">Buen humor (uptime)</small><div class="v">99,9%</div></div>
-    <div class="panel wide"><small data-i18n="stat_cur">Nivel de curiosidad · en directo</small>
-      <svg class="sp" viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true"><path class="a" id="area"/><path id="line"/></svg>
+  <div class="dash device" aria-label="Dashboard">
+    <div class="winbar"><i></i><i></i><i></i><span>status.monitor</span></div>
+    <div class="dash-body">
+      <div class="stat-row"><span class="stat-label" data-i18n="stat_prac">Horas de prácticas</span><span class="stat-value" data-n="800">0</span></div>
+      <div class="stat-row"><span class="stat-label" data-i18n="stat_cert">Certificaciones y cursos</span><span class="stat-value" data-n="5">0</span></div>
+      <div class="stat-row"><span class="stat-label" data-i18n="stat_lang">Idiomas hablados</span><span class="stat-value" data-n="3">0</span></div>
+      <div class="stat-row"><span class="stat-label" data-i18n="stat_mood">Buen humor (uptime)</span><span class="stat-value">99,9%</span></div>
+      <div class="stat-row wide"><span class="stat-label" data-i18n="stat_cur">Nivel de curiosidad · en directo</span>
+        <svg class="sp" viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true"><path class="a" id="area"/><path id="line"/></svg>
+      </div>
     </div>
   </div>
 </header>
 
 <main class="wrap">
 <section id="sobre">
+  <p class="path">sobre_mi.txt</p>
   <h2 data-i18n="sec_about">Quién hay detrás del terminal</h2>
   <div class="about">
     <div>
@@ -175,10 +227,11 @@ footer{text-align:center;color:var(--mute);font-size:.9rem;padding:28px 20px 40p
 </section>
 
 <section id="terminal">
+  <p class="path">terminal/</p>
   <h2 data-i18n="sec_term">Pregúntale a mi terminal</h2>
   <p class="lead" data-i18n="lead_term">Escribe un comando o pulsa uno de los botones. Hay un par de secretos escondidos.</p>
-  <div class="term">
-    <div class="bar"><i></i><i></i><i></i></div>
+  <div class="term device">
+    <div class="winbar"><i></i><i></i><i></i><span>hugo@cv:~</span></div>
     <div id="out" role="log"></div>
     <form id="f"><label for="cmd">hugo@cv:~$</label><input id="cmd" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="escribe help" aria-label="Comando"><button type="submit" class="send" data-i18n="btn_send">Enviar</button></form>
   </div>
@@ -186,6 +239,7 @@ footer{text-align:center;color:var(--mute);font-size:.9rem;padding:28px 20px 40p
 </section>
 
 <section id="experiencia">
+  <p class="path">experiencia/</p>
   <h2 data-i18n="sec_exp">Dónde he estado trabajando</h2>
   <p class="lead" data-i18n="lead_exp">Dos experiencias de prácticas, 800 horas en total y mundos muy distintos. Pulsa en cada una para abrirla.</p>
   <div class="tl">
@@ -211,19 +265,21 @@ footer{text-align:center;color:var(--mute);font-size:.9rem;padding:28px 20px 40p
 </section>
 
 <section id="formacion">
+  <p class="path">formacion/</p>
   <h2 data-i18n="sec_edu">Lo que he estudiado</h2>
   <div class="cards">
     <div class="card"><span class="tag" id="courseTag" data-i18n="edu_now">En curso</span><h3 data-i18n="edu0_title">Curso de especialización en IA y Big Data</h3><p data-i18n="edu0_desc">Donde la inteligencia artificial y los datos masivos se dan la mano: modelos, pipelines y mucho Python.</p></div>
     <div class="card"><h3 data-i18n="edu1_title">Técnico Superior en Administración de Sistemas Informáticos en Red</h3><p data-i18n="edu1_desc">IES Font de San Lluís. Servidores, redes, seguridad y servicios: el ciclo donde todo se junta.</p></div>
     <div class="card"><h3 data-i18n="edu2_title">Técnico en Sistemas Microinformáticos y Redes</h3><p data-i18n="edu2_desc">IES Font de San Lluís. Donde empezó todo: hardware, sistemas y las primeras redes.</p></div>
   </div>
-  <h3 style="margin:28px 0 4px;font-size:1.4rem" data-i18n="sec_certs">Certificaciones y cursos</h3>
+  <h3 style="margin:28px 0 4px;font-size:1.2rem" data-i18n="sec_certs">Certificaciones y cursos</h3>
   <div class="chips">
     <span class="chip">CCNA 1 &amp; 2</span><span class="chip">Introduction to Cybersecurity</span><span class="chip">Linux Essentials</span><span class="chip">IT Essentials</span><span class="chip">AWS Technical Essentials</span><span class="chip" data-i18n="cert_drv">Permiso de conducir B1</span>
   </div>
 </section>
 
 <section id="skills">
+  <p class="path">skills/</p>
   <h2 data-i18n="sec_skills">Mi caja de herramientas</h2>
   <p class="lead" data-i18n="lead_skills">Elige una categoría y pulsa en las herramientas para marcarlas.</p>
   <div class="tabs" id="tabs" role="tablist"></div>
@@ -233,6 +289,7 @@ footer{text-align:center;color:var(--mute);font-size:.9rem;padding:28px 20px 40p
 </section>
 
 <section id="idiomas">
+  <p class="path">idiomas/</p>
   <h2 data-i18n="sec_lang">Idiomas</h2>
   <div class="lang"><b data-i18n="lang_es">Español</b><div class="bar2"><i data-w="100"></i></div><span data-i18n="lvl_nat">Nativo</span></div>
   <div class="lang"><b data-i18n="lang_val">Valenciano</b><div class="bar2"><i data-w="100"></i></div><span data-i18n="lvl_nat">Nativo</span></div>
@@ -241,17 +298,19 @@ footer{text-align:center;color:var(--mute);font-size:.9rem;padding:28px 20px 40p
 </section>
 
 <section id="fuera">
+  <p class="path">fuera_del_codigo/</p>
   <h2 data-i18n="sec_out">Cuando apago el ordenador</h2>
   <p class="lead" data-i18n="lead_out">He pasado buena parte de mi vida practicando deporte, y también me encanta viajar.</p>
   <div class="cards">
-    <div class="card"><div class="sport">🏊</div><h3 data-i18n="hob1_t">Natación</h3><p data-i18n="hob1_p">Donde aprendí que la constancia gana a las prisas, igual que en sistemas.</p></div>
-    <div class="card"><div class="sport">🥊</div><h3 data-i18n="hob2_t">Boxeo</h3><p data-i18n="hob2_p">Aguantar la presión y mantener la calma, una gran preparación para un jueves de incidencias.</p></div>
-    <div class="card"><div class="sport">🎾</div><h3 data-i18n="hob3_t">Pádel</h3><p data-i18n="hob3_p">Mi parada actual. Se juega en equipo, hay que comunicarse y siempre hay revancha.</p></div>
-    <div class="card"><div class="sport">✈️</div><h3 data-i18n="hob4_t">Viajar</h3><p data-i18n="hob4_p">Conocer sitios y gente nueva. Mi forma favorita de cambiar de entorno.</p></div>
+    <div class="card"><div class="icon"><svg viewBox="0 0 24 24"><path d="M2 17c1.2 1 2.2 1 3.4 0 1.2-1 2.2-1 3.4 0 1.2 1 2.2 1 3.4 0 1.2-1 2.2-1 3.4 0 1.2 1 2.2 1 3.4 0"/><circle cx="12" cy="6" r="2.2"/><path d="M6 11l6-3 4 2 4-1.3"/></svg></div><h3 data-i18n="hob1_t">Natación</h3><p data-i18n="hob1_p">Donde aprendí que la constancia gana a las prisas, igual que en sistemas.</p></div>
+    <div class="card"><div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><path d="M8.2 9.5l3 1.6M15.8 9.5l-3 1.6M12 11.1V16"/></svg></div><h3 data-i18n="hob2_t">Boxeo</h3><p data-i18n="hob2_p">Aguantar la presión y mantener la calma, una gran preparación para un jueves de incidencias.</p></div>
+    <div class="card"><div class="icon"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="8.5" height="13" rx="3.8" transform="rotate(18 8 9)"/><path d="M14.5 15l6 6M6.5 15.5L3 19M16 7.5l3-3"/></svg></div><h3 data-i18n="hob3_t">Pádel</h3><p data-i18n="hob3_p">Mi parada actual. Se juega en equipo, hay que comunicarse y siempre hay revancha.</p></div>
+    <div class="card"><div class="icon"><svg viewBox="0 0 24 24"><path d="M2.5 15.5L21 7 14.5 20l-2-6.5-6-2z"/></svg></div><h3 data-i18n="hob4_t">Viajar</h3><p data-i18n="hob4_p">Conocer sitios y gente nueva. Mi forma favorita de cambiar de entorno.</p></div>
   </div>
 </section>
 
 <section id="contacto" class="contact">
+  <p class="path" style="justify-content:center">contacto.txt</p>
   <h2 data-i18n="sec_contact">¿Hablamos?</h2>
   <p class="lead" style="margin:0 auto 20px" data-i18n="lead_contact">Si tienes unas prácticas, un puesto o un problema raro en un servidor, escríbeme.</p>
   <div class="cta">
