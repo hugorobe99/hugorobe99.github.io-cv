@@ -585,6 +585,122 @@ section>.path::after{
   .availability-seal span{font-size:.58rem}
   .hero-identity{margin-top:24px}
 }
+
+@media(max-width:800px){
+  html{scroll-padding-top:76px}
+  .wrap{padding-left:18px;padding-right:18px}
+  section{padding:58px 0 8px}
+  h1{font-size:clamp(2.55rem,13vw,4rem)}
+  h2{font-size:clamp(1.75rem,9vw,2.35rem)}
+  .hero{gap:0}
+  .hero-copy{min-width:0}
+  .hero .lead{font-size:.98rem}
+  .status-line{max-width:180px;line-height:1.35}
+  .role{font-size:.98rem;line-height:1.4}
+  .hero-identity{gap:12px}
+  .identity-note{max-width:150px}
+
+  nav .wrap{
+    height:62px;
+    gap:4px;
+    padding-left:12px;
+    padding-right:12px;
+    scrollbar-width:none;
+  }
+  nav .wrap::-webkit-scrollbar{display:none}
+  nav b{
+    position:sticky;
+    left:0;
+    z-index:5;
+    background:var(--bg);
+    padding:10px 8px 10px 0;
+    margin-right:2px;
+  }
+  nav a{flex:none;padding:8px 10px;font-size:.82rem}
+  .lang-switch{
+    position:sticky;
+    right:44px;
+    z-index:6;
+    margin-left:auto;
+    padding:4px 6px 4px 8px;
+    background:var(--bg);
+  }
+  .ls-btn{min-width:38px;min-height:36px;padding:5px 7px}
+  .theme{
+    position:sticky;
+    right:0;
+    z-index:7;
+    margin-left:2px;
+    width:40px;
+    height:40px;
+    background:var(--panel);
+  }
+
+  .about{grid-template-columns:1fr;gap:12px}
+  .traits{grid-template-columns:1fr 1fr}
+  .trait{min-height:118px}
+
+  .term #out{height:240px;padding:16px;font-size:.82rem}
+  .term form{padding:0 16px 16px}
+  .term label{font-size:.78rem}
+  .term input{font-size:.82rem}
+  .term .send{min-height:38px}
+  #cmds{margin-top:10px}
+
+  .tl{margin-left:5px;padding-left:22px}
+  .tl details{padding:18px 0}
+  .tl summary h3{font-size:1.12rem;padding-right:28px}
+  .tl summary span{font-size:.78rem}
+  .tl ul{padding-left:16px}
+
+  .cards{grid-template-columns:1fr}
+  .card{padding:20px}
+  .sites{grid-template-columns:1fr}
+  .tabs{gap:6px}
+  .tab{min-height:42px;padding:8px 12px}
+  .chip{min-height:38px;padding:7px 11px}
+
+  .lang{grid-template-columns:88px 1fr 64px;gap:8px}
+  .lang b{font-size:.86rem}
+  .lang span{font-size:.78rem}
+
+  .cta{display:grid;grid-template-columns:1fr;width:100%;padding:0 4px}
+  .cta .btn{justify-content:center;width:100%;min-height:48px}
+  .contact{padding-bottom:72px}
+  .availability-seal{right:10px;bottom:12px}
+
+  footer{line-height:1.6;padding-left:18px;padding-right:18px}
+  .back-top{right:14px;bottom:14px;width:48px;height:48px}
+  #toast{max-width:calc(100% - 32px);text-align:center}
+}
+
+@media(max-width:420px){
+  .wrap{padding-left:14px;padding-right:14px}
+  h1{font-size:2.55rem}
+  .id-card{gap:12px}
+  .id-card img,.ph{width:82px;height:82px}
+  .status-line{font-size:.68rem}
+  .hero-identity{flex-wrap:wrap}
+  .identity-rule{width:32px}
+  .traits{grid-template-columns:1fr}
+  .trait{min-height:auto}
+  .term form{align-items:flex-end;flex-wrap:wrap;gap:4px 8px}
+  .term label{width:100%}
+  .term input{width:calc(100% - 82px);flex-basis:calc(100% - 82px)}
+  .term .send{width:74px}
+  .lang{grid-template-columns:78px 1fr 58px}
+  .availability-seal{display:none}
+  nav b{font-size:.92rem}
+  nav a{font-size:.78rem}
+  .ls-btn{min-width:34px}
+}
+
+@media(pointer:coarse){
+  .cursor-dot,.cursor-ring,.cursor-trail{display:none!important}
+  .cursor-enabled,.cursor-enabled *{cursor:auto!important}
+  .card,.trait,.site,.tl details{transform:none!important}
+  .back-top{transition:opacity .25s,transform .25s}
+}
 </style>
 </head>
 <body>
