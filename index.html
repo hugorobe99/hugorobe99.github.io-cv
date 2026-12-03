@@ -333,19 +333,6 @@ nav a[href="#terminal"]{display:inline-flex}
   padding:84px 0 40px;
   position:relative;
 }
-.hero::after{
-  content:"";
-  position:absolute;
-  right:-20px;
-  top:70px;
-  width:min(32vw,380px);
-  height:380px;
-  border-radius:48% 52% 58% 42%;
-  background:linear-gradient(145deg,var(--panel-2),transparent);
-  border:1px solid var(--line);
-  z-index:-1;
-  transform:rotate(-5deg);
-}
 .hero-copy>*{animation-duration:.65s!important}
 .dash,.role-line .prompt,.path::before{display:none}
 .role-line{margin:18px 0 22px}
@@ -586,7 +573,6 @@ section>.path::after{
 
 @media(max-width:800px){
   .hero{min-height:auto;grid-template-columns:1fr;padding:58px 0 20px}
-  .hero::after{display:none}
   section{padding:68px 0 8px}
   .about{gap:24px}
   .id-card img,.ph{width:88px;height:88px}
@@ -625,10 +611,7 @@ section>.path::after{
   </button>
 </div></nav>
 <div class="manifesto-strip" aria-hidden="true">
-  <div class="manifesto-track">
-    <span>Curiosidad</span><i></i><span>Sistemas</span><i></i><span>Datos</span><i></i><span>Inteligencia artificial</span><i></i><span>Resolver con criterio</span><i></i>
-    <span>Curiosidad</span><i></i><span>Sistemas</span><i></i><span>Datos</span><i></i><span>Inteligencia artificial</span><i></i><span>Resolver con criterio</span><i></i>
-  </div>
+  <div class="manifesto-track" id="manifestoTrack"></div>
 </div>
 
 <header class="wrap hero">
@@ -770,7 +753,6 @@ section>.path::after{
   </div>
 </section>
 </main>
-<footer data-i18n="footer">Hecho a mano con HTML, CSS y JavaScript · Hugo Romero Bergillo</footer>
 <div id="toast" role="status"></div>
 <button class="back-top" id="backTop" type="button" aria-label="Volver arriba">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>
@@ -819,6 +801,7 @@ const i18n = {
     hob3_t: "Pádel", hob3_p: "Mi parada actual. Se juega en equipo, hay que comunicarse y siempre hay revancha.",
     hob4_t: "Viajar", hob4_p: "Conocer sitios y gente nueva. Mi forma favorita de cambiar de entorno.",
     sec_contact: "¿Hablamos?", lead_contact: "Si tienes unas prácticas, un puesto o un problema raro en un servidor, escríbeme.", btn_copy: "Copiar mi email", btn_email: "Enviar correo", btn_download: "Descargar CV en PDF", identity_note: "Abierto a aprender, colaborar y asumir retos", seal_status: "Disponible para hablar",
+    manifesto: ["Curiosidad","Sistemas","Datos","Inteligencia artificial","Resolver con criterio"],
     footer: "Hecho a mano con HTML, CSS y JavaScript · Hugo Romero Bergillo",
     tap_view: "Toca para ver", site_visit: "Visitar la web ↗", term_ph: "escribe help", term_welcome: "Bienvenido. Escribe help para ver qué sé hacer.", term_err: "comando no encontrado:",
     roles: ['Técnico de soporte N2','Admin de sistemas en formación','Aprendiz de IA y MLOps','Cazador de incidencias','Jugador de pádel'],
@@ -881,6 +864,7 @@ const i18n = {
     hob3_t: "Padel", hob3_p: "My current stop. It's played as a team, requires communication, and there's always a rematch.",
     hob4_t: "Traveling", hob4_p: "Meeting new places and people. My favorite way to change environments.",
     sec_contact: "Shall we talk?", lead_contact: "If you have an internship, a position, or a weird problem on a server, write to me.", btn_copy: "Copy my email", btn_email: "Send email", btn_download: "Download CV as PDF", identity_note: "Open to learning, collaboration and new challenges", seal_status: "Available to talk",
+    manifesto: ["Curiosity","Systems","Data","Artificial intelligence","Problem solving"],
     footer: "Handmade with HTML, CSS and JavaScript · Hugo Romero Bergillo",
     tap_view: "Tap to view", site_visit: "Visit website ↗", term_ph: "type help", term_welcome: "Welcome. Type help to see what I can do.", term_err: "command not found:",
     roles: ['L2 Support Technician','Systems Admin in training','AI & MLOps Apprentice','Incident Hunter','Padel Player'],
@@ -943,6 +927,7 @@ const i18n = {
     hob3_t: "Padel", hob3_p: "Meine aktuelle Station. Es wird im Team gespielt, erfordert Kommunikation und es gibt immer eine Revanche.",
     hob4_t: "Reisen", hob4_p: "Neue Orte und Leute kennenlernen. Meine liebste Art, die Umgebung zu wechseln.",
     sec_contact: "Lass uns reden", lead_contact: "Wenn du ein Praktikum, eine Stelle oder ein seltsames Problem auf einem Server hast, schreib mir.", btn_copy: "E-Mail kopieren", btn_email: "E-Mail senden", btn_download: "Lebenslauf als PDF", identity_note: "Offen für Lernen, Zusammenarbeit und neue Herausforderungen", seal_status: "Gesprächsbereit",
+    manifesto: ["Neugier","Systeme","Daten","Künstliche Intelligenz","Problemlösung"],
     footer: "Handgemacht mit HTML, CSS und JavaScript · Hugo Romero Bergillo",
     tap_view: "Tippen zum Ansehen", site_visit: "Website besuchen ↗", term_ph: "schreibe help", term_welcome: "Willkommen. Schreibe help, um zu sehen, was ich kann.", term_err: "Befehl nicht gefunden:",
     roles: ['L2 Support-Techniker','Systemadmin in Ausbildung','KI- & MLOps-Lehrling','Vorfall-Jäger','Padel-Spieler'],
@@ -984,10 +969,19 @@ if (courseDone) {
 }
 
 /* --- LÓGICA DE ACTUALIZACIÓN DE IDIOMA --- */
+function renderManifesto(lang){
+  const track=$('#manifestoTrack');
+  if(!track)return;
+  const labels=i18n[lang].manifesto||[];
+  const item=labels.map(label=>`<span>${label}</span><i></i>`).join('');
+  track.innerHTML=item+item;
+}
+
 const setLang = (lang) => {
   currentLang = lang;
   $$('.ls-btn').forEach(b => b.classList.remove('active'));
   $(`#btn-${lang}`).classList.add('active');
+  renderManifesto(lang);
   
   // Actualizar textos simples
   $$('[data-i18n]').forEach(el => {
@@ -1032,6 +1026,7 @@ const setLang = (lang) => {
   // Actualizar Roles
   // La función tick() ya usa i18n[currentLang].roles en la siguiente vuelta.
 };
+renderManifesto(currentLang);
 
 /* Tema */
 let saved=null;try{saved=localStorage.getItem('theme')}catch(e){}
